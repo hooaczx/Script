@@ -286,6 +286,7 @@ elseif game.PlaceId == 12432097393 then
     })
 elseif game.PlaceId == 72804151483711 then
     local _m312, _k884, _x919, _v602 = {}, {}, nil, nil
+    local _z911 = nil
     AddToggle(Main5u6, {
         Name = "Esp Worm[INCHWORM]",
         Default = true,
@@ -376,6 +377,7 @@ elseif game.PlaceId == 72804151483711 then
                 if _v602 then return end
                 _v602 = game:GetService("RunService").Stepped:Connect(function()
                     if #game:GetService("Players"):GetPlayers() > 1 then
+                        _z911 = nil
                         if game.Players.LocalPlayer.Character then
                             for _, _p219 in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
                                 if _p219:IsA("BasePart") then _p219.CanCollide = true _p219.Velocity = Vector3.new(0, 0, 0) _p219.RotVelocity = Vector3.new(0, 0, 0) end
@@ -393,7 +395,9 @@ elseif game.PlaceId == 72804151483711 then
                             end
                         end
                         if #_l882 > 0 then
-                            local _r419 = _l882[math.random(1, #_l882)]
+                            if not _z911 or not _z911.Parent then
+                                _z911 = _l882[math.random(1, #_l882)]
+                            end
                             if game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and game.Players.LocalPlayer.Character:FindFirstChild("Humanoid") then
                                 game.Players.LocalPlayer.Character.Humanoid.PlatformStand = true
                                 for _, _p219 in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
@@ -402,9 +406,10 @@ elseif game.PlaceId == 72804151483711 then
                                 workspace.CurrentCamera.CFrame = workspace.CurrentCamera.CFrame
                                 game.Players.LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
                                 game.Players.LocalPlayer.Character.HumanoidRootPart.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
-                                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new((_r419:IsA("BasePart") and _r419.Position or _r419:GetPivot().Position) - Vector3.new(0, 3, 0)) * CFrame.Angles(math.rad(90), 0, 0)
+                                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new((_z911:IsA("BasePart") and _z911.Position or _z911:GetPivot().Position) - Vector3.new(0, 7, 0)) * CFrame.Angles(math.rad(90), 0, 0)
                             end
                         else
+                            _z911 = nil
                             if game.Players.LocalPlayer.Character then
                                 for _, _p219 in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
                                     if _p219:IsA("BasePart") then _p219.CanCollide = true _p219.Velocity = Vector3.new(0, 0, 0) _p219.RotVelocity = Vector3.new(0, 0, 0) end
@@ -413,6 +418,7 @@ elseif game.PlaceId == 72804151483711 then
                             end
                         end
                     else
+                        _z911 = nil
                         if game.Players.LocalPlayer.Character then
                             for _, _p219 in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
                                 if _p219:IsA("BasePart") then _p219.CanCollide = true _p219.Velocity = Vector3.new(0, 0, 0) _p219.RotVelocity = Vector3.new(0, 0, 0) end
@@ -423,6 +429,7 @@ elseif game.PlaceId == 72804151483711 then
                 end)
             else
                 if _v602 then _v602:Disconnect() _v602 = nil end
+                _z911 = nil
                 if game.Players.LocalPlayer.Character then
                     for _, _p219 in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
                         if _p219:IsA("BasePart") then
