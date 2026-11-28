@@ -285,7 +285,7 @@ elseif game.PlaceId == 12432097393 then
         end
     })
 elseif game.PlaceId == 72804151483711 then
-    local _k98, _k99, _k00 = {}, {}, nil
+    local _k98, _k99, _k00, _k01 = {}, {}, nil, nil
     AddToggle(Main5u6, {
         Name = "Esp Worm[INCHWORM]",
         Default = true,
@@ -367,6 +367,39 @@ elseif game.PlaceId == 72804151483711 then
             end
         end
     })
+    AddToggle(Main5u6, {
+        Name = "Auto Win AFK(only works when there's no one else in game)[INCHWORM]",
+        Default = true,
+        Callback = function(_z13)
+            if _z13 then
+                if _k01 then return end
+                _k01 = game:GetService("RunService").RenderStepped:Connect(function()
+                    if #game:GetService("Players"):GetPlayers() > 1 then return end
+                    local _a24 = workspace:FindFirstChild("ActiveWorms")
+                    if _a24 then
+                        local _eggList = {}
+                        for _, _b46 in pairs(_a24:GetDescendants()) do
+                            if _b46.Name == "Egg" then
+                                table.insert(_eggList, _b46)
+                            end
+                        end
+                        if #_eggList > 0 then
+                            local _targetEgg = _eggList[math.random(1, #_eggList)]
+                            local _char = game.Players.LocalPlayer.Character
+                            if _char and _char:FindFirstChild("HumanoidRootPart") and _char:FindFirstChild("Humanoid") then
+                                _char.Humanoid.PlatformStand = true
+                                local _pos = _targetEgg:IsA("BasePart") and _targetEgg.Position or _targetEgg:GetPivot().Position
+                                _char.HumanoidRootPart.CFrame = CFrame.new(_pos + Vector3.new(0, 6, 0)) * CFrame.Angles(math.rad(90), 0, 0)
+                            end
+                        end
+                    end
+                end)
+            else
+                if _k01 then _k01:Disconnect() _k01 = nil end
+            end
+        end
+    })
+end
 elseif game.PlaceId == 123175177502192 or game.PlaceId == 73572787132710 or game.PlaceId == 82797688803922 then
     local _k11, _k12 = {}, {}
     local _k13, _k14 = {["Soda"] = false, ["Evil Duck"] = false}, {["Soda"] = 0, ["Evil Duck"] = 0}
