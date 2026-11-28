@@ -285,155 +285,152 @@ elseif game.PlaceId == 12432097393 then
         end
     })
 elseif game.PlaceId == 72804151483711 then
-    local _x718, _q904, _v332, _m551 = {}, {}, nil, nil
+    local _k98, _k99, _k00, _k01 = {}, {}, nil, nil
     AddToggle(Main5u6, {
         Name = "Esp Worm[INCHWORM]",
         Default = true,
-        Callback = function(_k409)
-            if _k409 then
-                if _v332 then return end
-                _v332 = game:GetService("RunService").RenderStepped:Connect(function()
-                    local _z881 = workspace:FindFirstChild("ActiveWorms")
-                    if _z881 then
-                        for _, _p117 in pairs(_z881:GetChildren()) do
-                            if _p117 and _p117.Name == "WormSpawn" then
-                                local _d620 = _p117:FindFirstChild("Meshes/eggsplat_Group") or _p117
-                                if _d620 and _d620:IsA("Model") and not _x718[_p117] then
-                                    local _r943 = {}
-                                    for _j204 = 1, 4 do local _u615 = Drawing.new("Line") _u615.Thickness = 1.5 _u615.Visible = false table.insert(_r943, _u615) end
-                                    _x718[_p117] = {_n872 = _r943, _y309 = _d620}
+        Callback = function(_z12)
+            if _z12 then
+                if _k00 then return end
+                _k00 = game:GetService("RunService").RenderStepped:Connect(function()
+                    local _a23 = workspace:FindFirstChild("ActiveWorms")
+                    if _a23 then
+                        for _, _b45 in pairs(_a23:GetChildren()) do
+                            if _b45 and _b45.Name == "WormSpawn" then
+                                local _c67 = _b45:FindFirstChild("Meshes/eggsplat_Group") or _b45
+                                if _c67 and _c67:IsA("Model") and not _k98[_b45] then
+                                    local _d89 = {}
+                                    for _i = 1, 16 do local _l = Drawing.new("Line") _l.Thickness = 1.5 _l.Visible = false table.insert(_d89, _l) end
+                                    _k98[_b45] = {lines = _d89, part = _c67}
                                 end
-                            elseif _p117 and _p117:IsA("Model") then
-                                local _b514 = _p117:FindFirstChild("HumanoidRootPart") or _p117:FindFirstChild("PrimaryPart") or _p117
-                                if _b514 and not _q904[_p117] then
-                                    local _g792 = Instance.new("Highlight") _g792.Name = "\226\128\139\7\8\9" _g792.Adornee = _p117 _g792.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop _g792.OutlineColor = Color3.new(1, 0, 0) _g792.FillColor = Color3.new(1, 0, 0) _g792.Parent = _p117
-                                    local _s438 = game:GetService("TweenService"):Create(_g792, TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, -1, true), {FillColor = Color3.new(0, 0, 0)}) _s438:Play()
-                                    _q904[_p117] = {_g792, _b514, _s438}
+                            elseif _b45 and _b45:IsA("Model") then
+                                local _e01 = _b45:FindFirstChild("HumanoidRootPart") or _b45:FindFirstChild("PrimaryPart") or _b45
+                                if _e01 and not _k99[_b45] then
+                                    local _hl = Instance.new("Highlight") _hl.Name = "\226\128\139\7\8\9" _hl.Adornee = _b45 _hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop _hl.OutlineColor = Color3.new(1, 0, 0) _hl.FillColor = Color3.new(1, 0, 0) _hl.Parent = _b45
+                                    local _tw = game:GetService("TweenService"):Create(_hl, TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, -1, true), {FillColor = Color3.new(0, 0, 0)}) _tw:Play()
+                                    _k99[_b45] = {_hl, _e01, _tw}
                                 end
                             end
                         end
                     end
-                    for _h290, _w661 in pairs(_x718) do
-                        if _h290:IsDescendantOf(workspace) and _w661._y309 and _w661._y309:IsDescendantOf(workspace) then
-                            local _f803, _c174 = _w661._y309:GetBoundingBox()
-                            local _l956, _t482 = _c174.X / 2, _c174.Z / 2
-                            local _e319 = 4
-                            local _a740 = {}
-                            for _j204 = 1, _e319 do
-                                local _o528 = (_j204 - 1) * (2 * math.pi / _e319)
-                                table.insert(_a740, (_f803 * CFrame.new(math.cos(_o528) * _l956, 0, math.sin(_o528) * _t482)).Position)
+                    for _mP, _dP in pairs(_k98) do
+                        if _mP:IsDescendantOf(workspace) and _dP.part and _dP.part:IsDescendantOf(workspace) then
+                            local _cf, _sz = _dP.part:GetBoundingBox()
+                            local _rx, _rz = _sz.X / 2, _sz.Z / 2
+                            local _seg = 16
+                            local _wP = {}
+                            for _i = 1, _seg do
+                                local _th = (_i - 1) * (2 * math.pi / _seg)
+                                table.insert(_wP, (_cf * CFrame.new(math.cos(_th) * _rx, 0, math.sin(_th) * _rz)).Position)
                             end
-                            local _i637, _v910 = {}, true
-                            for _j204 = 1, _e319 do
-                                local _q285, _k774 = workspace.CurrentCamera:WorldToViewportPoint(_a740[_j204])
-                                if not _k774 or _q285.Z <= 0 then _v910 = false break end
-                                _i637[_j204] = Vector2.new(_q285.X, _q285.Y)
+                            local _cp, _allV = {}, true
+                            for _i = 1, _seg do
+                                local _sp, _vOn = workspace.CurrentCamera:WorldToViewportPoint(_wP[_i])
+                                if not _vOn or _sp.Z <= 0 then _allV = false break end
+                                _cp[_i] = Vector2.new(_sp.X, _sp.Y)
                             end
-                            if _v910 then
-                                for _j204 = 1, _e319 do
-                                    local _u615 = _w661._n872[_j204]
-                                    _u615.From = _i637[_j204]
-                                    _u615.To = _i637[_j204 % _e319 + 1]
-                                    _u615.Color = Color3.new(1, 0, 0)
-                                    _u615.Visible = true
+                            if _allV then
+                                for _i = 1, _seg do
+                                    local _line = _dP.lines[_i]
+                                    _line.From = _cp[_i]
+                                    _line.To = _cp[_i % _seg + 1]
+                                    _line.Color = Color3.new(1, 0, 0)
+                                    _line.Visible = true
                                 end
                             else
-                                for _, _u615 in ipairs(_w661._n872) do _u615.Visible = false end
+                                for _, _line in ipairs(_dP.lines) do _line.Visible = false end
                             end
                         else
-                            if _w661._n872 then for _, _u615 in ipairs(_w661._n872) do _u615:Remove() end end
-                            _x718[_h290] = nil
+                            if _dP.lines then for _, _line in ipairs(_dP.lines) do _line:Remove() end end
+                            _k98[_mP] = nil
                         end
                     end
-                    for _x491, _z108 in pairs(_q904) do
-                        if not _x491:IsDescendantOf(workspace) or not _z108[2]:IsDescendantOf(workspace) then
-                            if _z108[3] then _z108[3]:Cancel() end
-                            if _z108[1] then _z108[1]:Destroy() end
-                            _q904[_x491] = nil
+                    for _m, _d in pairs(_k99) do
+                        if not _m:IsDescendantOf(workspace) or not _d[2]:IsDescendantOf(workspace) then
+                            if _d[3] then _d[3]:Cancel() end
+                            if _d[1] then _d[1]:Destroy() end
+                            _k99[_m] = nil
                         end
                     end
                 end)
             else
-                if _v332 then _v332:Disconnect() _v332 = nil end
-                for _h290, _w661 in pairs(_x718) do
-                    if _w661._n872 then for _, _u615 in ipairs(_w661._n872) do _u615:Remove() end end
+                if _k00 then _k00:Disconnect() _k00 = nil end
+                for _mP, _dP in pairs(_k98) do
+                    if _dP.lines then for _, _line in ipairs(_dP.lines) do _line:Remove() end end
                 end
-                table.clear(_x718)
-                for _x491, _z108 in pairs(_q904) do
-                    if _z108[3] then _z108[3]:Cancel() end
-                    if _z108[1] then _z108[1]:Destroy() end
+                table.clear(_k98)
+                for _m, _d in pairs(_k99) do
+                    if _d[3] then _d[3]:Cancel() end
+                    if _d[1] then _d[1]:Destroy() end
                 end
-                table.clear(_q904)
+                table.clear(_k99)
             end
         end
     })
     AddToggle(Main5u6, {
         Name = "Auto AFK[INCHWORM]",
         Default = false,
-        Callback = function(_p842)
-            if _p842 then
-                if _m551 then return end
-                _m551 = game:GetService("RunService").Stepped:Connect(function()
-                    if #game:GetService("Players"):GetPlayers() > 1 then return end
-                    local _z881 = workspace:FindFirstChild("ActiveWorms")
-                    if _z881 then
-                        local _y607 = {}
-                        for _, _d934 in pairs(_z881:GetDescendants()) do
-                            if _d934.Name == "Egg" then
-                                table.insert(_y607, _d934)
+        Callback = function(_z13)
+            if _z13 then
+                if _k01 then return end
+                _k01 = game:GetService("RunService").Stepped:Connect(function()
+                    if #game:GetService("Players"):GetPlayers() > 1 then
+                        local _char = game.Players.LocalPlayer.Character
+                        if _char then
+                            for _, _v in pairs(_char:GetDescendants()) do
+                                if _v:IsA("BasePart") then _v.CanCollide = true end
+                            end
+                            if _char:FindFirstChild("Humanoid") then _char.Humanoid.PlatformStand = false end
+                        end
+                        return
+                    end
+                    local _a24 = workspace:FindFirstChild("ActiveWorms")
+                    if _a24 then
+                        local _eggList = {}
+                        for _, _b46 in pairs(_a24:GetDescendants()) do
+                            if _b46.Name == "Egg" then
+                                table.insert(_eggList, _b46)
                             end
                         end
-                        if #_y607 > 0 then
-                            local _r158 = _y607[math.random(1, #_y607)]
-                            local _n473 = game.Players.LocalPlayer.Character
-                            if _n473 and _n473:FindFirstChild("HumanoidRootPart") and _n473:FindFirstChild("Humanoid") then
-                                _n473.Humanoid.PlatformStand = true
-                                for _, _b826 in pairs(_n473:GetDescendants()) do
-                                    if _b826:IsA("BasePart") then
-                                        _b826.CanCollide = false
-                                    end
+                        if #_eggList > 0 then
+                            local _targetEgg = _eggList[math.random(1, #_eggList)]
+                            local _char = game.Players.LocalPlayer.Character
+                            if _char and _char:FindFirstChild("HumanoidRootPart") and _char:FindFirstChild("Humanoid") then
+                                _char.Humanoid.PlatformStand = true
+                                for _, _v in pairs(_char:GetDescendants()) do
+                                    if _v:IsA("BasePart") then _v.CanCollide = false end
                                 end
-                                local _g390 = _r158:IsA("BasePart") and _r158.Position or _r158:GetPivot().Position
-                                _n473.HumanoidRootPart.CFrame = CFrame.new(_g390 - Vector3.new(0, 6, 0)) * CFrame.Angles(math.rad(90), 0, 0)
+                                local _pos = _targetEgg:IsA("BasePart") and _targetEgg.Position or _targetEgg:GetPivot().Position
+                                _char.HumanoidRootPart.CFrame = CFrame.new(_pos - Vector3.new(0, 6, 0)) * CFrame.Angles(math.rad(90), 0, 0)
                             end
                         else
-                            local _n473 = game.Players.LocalPlayer.Character
-                            if _n473 then
-                                for _, _b826 in pairs(_n473:GetDescendants()) do
-                                    if _b826:IsA("BasePart") then
-                                        _b826.CanCollide = true
-                                    end
+                            local _char = game.Players.LocalPlayer.Character
+                            if _char then
+                                for _, _v in pairs(_char:GetDescendants()) do
+                                    if _v:IsA("BasePart") then _v.CanCollide = true end
                                 end
-                                if _n473:FindFirstChild("Humanoid") then
-                                    _n473.Humanoid.PlatformStand = false
-                                end
+                                if _char:FindFirstChild("Humanoid") then _char.Humanoid.PlatformStand = false end
                             end
                         end
                     else
-                        local _n473 = game.Players.LocalPlayer.Character
-                        if _n473 then
-                            for _, _b826 in pairs(_n473:GetDescendants()) do
-                                if _b826:IsA("BasePart") then
-                                    _b826.CanCollide = true
-                                end
+                        local _char = game.Players.LocalPlayer.Character
+                        if _char then
+                            for _, _v in pairs(_char:GetDescendants()) do
+                                if _v:IsA("BasePart") then _v.CanCollide = true end
                             end
-                            if _n473:FindFirstChild("Humanoid") then
-                                _n473.Humanoid.PlatformStand = false
-                            end
+                            if _char:FindFirstChild("Humanoid") then _char.Humanoid.PlatformStand = false end
                         end
                     end
                 end)
             else
-                if _m551 then _m551:Disconnect() _m551 = nil end
-                local _n473 = game.Players.LocalPlayer.Character
-                if _n473 then
-                    for _, _b826 in pairs(_n473:GetDescendants()) do
-                        if _b826:IsA("BasePart") then
-                            _b826.CanCollide = true
-                        end
+                if _k01 then _k01:Disconnect() _k01 = nil end
+                local _char = game.Players.LocalPlayer.Character
+                if _char then
+                    for _, _v in pairs(_char:GetDescendants()) do
+                        if _v:IsA("BasePart") then _v.CanCollide = true end
                     end
-                    if _n473:FindFirstChild("Humanoid") then
-                        _n473.Humanoid.PlatformStand = false
+                    if _char:FindFirstChild("Humanoid") then
+                        _char.Humanoid.PlatformStand = false
                     end
                 end
             end
